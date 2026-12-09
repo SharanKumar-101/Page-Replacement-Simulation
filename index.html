@@ -340,11 +340,11 @@ if(c>=0){const s=$('strip'),e=$('r'+c);s.scrollLeft=e.offsetLeft-s.clientWidth/2
 function renderState(x){const s=x>=0?steps[x]:null;
 for(let k=0;k<n;k++){const v=s?s.fr[k]:null,b=$('b'+k);b.className='box'+(v!=null?' full':'');b.textContent=v!=null?v:'';$('m'+k).textContent=s&&v!=null?s.meta[k]:''}
 $('chips').innerHTML=s?s.ord.map((o,j)=>`<span class="chip${j===s.ni?' nx':''}">${o[0]}<small>${o[1]}</small></span>`).join(''):'';
-$('sf').textContent=s?s.f:0;$('sh').textContent=s?s.h:0;$('sr').textContent=s?Math.round(s.h/s.t*100)+'%':'–'}
+$('sf').textContent=s?s.f:0;$('sh').textContent=s?s.h:0;$('sr').textContent=s?(s.h/s.t*100).toFixed(2)+'%':'–'}
 function renderLog(x){const L=$('log');let h='';
 if(x<0)h='<div class="en">Press <b>Next ▶</b> or <b>Play</b>. Each request will fly into memory and the reason for every decision appears here.</div>';
 for(let k=0;k<=x;k++){const s=steps[k];h+=`<div class="en ${s.hit?'h':'f'}${k===x?' last':''}"><div class="eh"><span>Step ${s.t} · page ${s.p}</span><span class="bd">${s.hit?'HIT':s.vic!=null?'FAULT + EVICT':'FAULT'}</span></div>${s.why}</div>`}
-if(x===steps.length-1&&!busy){const s=steps[x];h+=`<div class="en sum"><div class="eh"><span>Finished</span></div><b>${s.f}</b> page faults and <b>${s.h}</b> hits out of ${s.t} requests (hit ratio ${Math.round(s.h/s.t*100)}%).</div>`}
+if(x===steps.length-1&&!busy){const s=steps[x];h+=`<div class="en sum"><div class="eh"><span>Finished</span></div><b>${s.f}</b> page faults and <b>${s.h}</b> hits out of ${s.t} requests (hit ratio ${(s.h/s.t*100).toFixed(2)}%).</div>`}
 L.innerHTML=h;L.scrollTop=L.scrollHeight}
 function jump(x){i=x;renderRef(x);renderState(x);renderLog(x);renderCodePanel(x)}
 function fly(a,b,txt,cls,cb){const A=a.getBoundingClientRect(),B=b.getBoundingClientRect(),e=document.createElement('div');e.className='tok '+cls;e.textContent=txt;
